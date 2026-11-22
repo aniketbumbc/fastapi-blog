@@ -16,6 +16,9 @@ from sqlalchemy import delete as sql_delete
 from email_utils import send_password_reset_email
 from storage.supabase_client import supabase
 import uuid
+import logging
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(
     prefix="/api/users",
@@ -237,10 +240,13 @@ async def upload_profile_picture(
             processed_content,
             file_options={"content-type": "image/jpeg"}
         )
-    except Exception as e:
+    except Exception:
+        # Storage (Supabase) unreachable or rejected the upload. Log the real
+        # error for us, return a friendly message to the user.
+        logger.exception("Image upload to storage failed for %s", path)
         raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Failed to upload image: {str(e)}"
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Image storage is temporarily unavailable. Please try again in a few minutes."
         )
 
     old_filename = user.image_file  # old key, not full URL

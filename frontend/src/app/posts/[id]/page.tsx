@@ -3,6 +3,7 @@ import { use, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Tag from "@/components/ui/Tag";
+import CoverImage from "@/components/ui/CoverImage";
 import Avatar from "@/components/ui/Avatar";
 import Button from "@/components/ui/Button";
 import Modal from "@/components/ui/Modal";
@@ -112,10 +113,7 @@ export default function PostDetailPage({ params }: { params: Promise<{ id: strin
         )}
       </div>
 
-      <div
-        className="mt-6 h-80 rounded-2xl overflow-hidden placeholder-stripes"
-        style={post.coverUrl ? { backgroundImage: `url(${post.coverUrl})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
-      />
+      <CoverImage src={post.coverUrl} alt={post.title} className="mt-6 h-80 rounded-2xl" />
 
       <div className="mt-8 font-serif text-[18px] leading-[1.75] text-text space-y-5">
         <p>{post.content}</p>

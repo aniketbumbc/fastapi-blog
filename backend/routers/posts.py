@@ -13,6 +13,9 @@ from starlette.concurrency import run_in_threadpool
 from image_util import process_blog_thumbnail
 from storage.supabase_client import supabase
 import uuid
+import logging
+
+logger = logging.getLogger(__name__)
 from sqlalchemy.orm import selectinload
 
 
@@ -230,10 +233,13 @@ async def upload_post_thumbnail(
             processed_content,
             file_options={"content-type": "image/jpeg"}
         )
-    except Exception as e:
+    except Exception:
+        # Storage (Supabase) unreachable or rejected the upload. Log the real
+        # error for us, return a friendly message to the user.
+        logger.exception("Image upload to storage failed for %s", path)
         raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Failed to upload image: {str(e)}"
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Image storage is temporarily unavailable. Please try again in a few minutes."
         )
 
     old_filename = post.blog_image_file  # old key, not full URL
