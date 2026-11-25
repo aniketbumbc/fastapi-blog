@@ -14,14 +14,27 @@ function ThemeToggle() {
   const mode = useTheme((s) => s.mode);
   const toggle = useTheme((s) => s.toggle);
 
+  const isDark = mode === "dark";
+
   return (
     <button
       type="button"
+      role="switch"
+      aria-checked={isDark}
+      aria-label="Dark mode"
       onClick={toggle}
-      className="focus-ring flex h-9 w-9 items-center justify-center rounded-full bg-grid text-ink-soft hover:bg-grid-strong hover:text-ink"
-      aria-label={mode === "dark" ? "Switch to day mode" : "Switch to night mode"}
+      className={`focus-ring relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border border-grid-strong transition-colors duration-200 ${
+        isDark ? "bg-accent" : "bg-grid"
+      }`}
     >
-      {mode === "dark" ? "☀️" : "🌙"}
+      <span
+        aria-hidden
+        className={`flex h-5 w-5 items-center justify-center rounded-full bg-paper text-[11px] leading-none shadow transition-transform duration-200 ${
+          isDark ? "translate-x-6" : "translate-x-1"
+        }`}
+      >
+        {isDark ? "🌙" : "☀️"}
+      </span>
     </button>
   );
 }

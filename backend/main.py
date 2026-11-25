@@ -28,8 +28,8 @@ async def lifespan(app: FastAPI):
     yield
 
 app = FastAPI(
-    title="Learn Stack",
-    description="A simple Learn Stack with users and posts",
+    title="Blog API",
+    description="FastAPI backend for a blog platform to write, publish and manage posts",
     version="1.0.0",
     lifespan=lifespan,
 )
