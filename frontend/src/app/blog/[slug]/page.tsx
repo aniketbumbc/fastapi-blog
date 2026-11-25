@@ -10,7 +10,7 @@ export default async function BlogPostPage({
 }) {
   const { slug } = await params;
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#6b6f63] p-6 md:p-10">
+    <main className="flex min-h-screen items-center justify-center bg-desk p-6 md:p-10">
       <SlugReader slug={slug} />
     </main>
   );

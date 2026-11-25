@@ -19,6 +19,7 @@
   --color-folio:        #8A97A6;
   --color-accent:       #5FA32B;
   --color-canvas:       #F3EFE6;
+  --color-desk:         #2E3134; /* surface behind the open book */
 
   /* Wired to next/font CSS variables (see app/layout.tsx). */
   --font-display: var(--font-caveat), cursive;
@@ -42,6 +43,7 @@
   --color-folio:        #7C8CA0;
   --color-accent:       #7CC24A;
   --color-canvas:       #0B1117;
+  --color-desk:         #B8BEC6; /* light whitish grey, contrasts the navy pages */
 }
 
 :root {

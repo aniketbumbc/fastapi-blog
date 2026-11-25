@@ -42,7 +42,7 @@ export default function EditBlogPage() {
 
   if (state.status === "loading") {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#6b6f63]">
+      <main className="flex min-h-screen items-center justify-center bg-desk">
         <Loader />
       </main>
     );
@@ -50,7 +50,7 @@ export default function EditBlogPage() {
 
   if (state.status === "missing") {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#6b6f63] p-6">
+      <main className="flex min-h-screen items-center justify-center bg-desk p-6">
         <div className="text-center font-body text-white">
           <p className="text-2xl">No post found for "{slug}".</p>
           <Link href="/blog" className="mt-4 inline-block text-sm underline">All posts</Link>
@@ -61,7 +61,7 @@ export default function EditBlogPage() {
 
   if (state.status === "forbidden") {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#6b6f63] p-6">
+      <main className="flex min-h-screen items-center justify-center bg-desk p-6">
         <div className="text-center font-body text-white">
           <p className="text-2xl">You can't edit this post.</p>
           <p className="mt-1 text-white/70">Only the original author can make changes.</p>

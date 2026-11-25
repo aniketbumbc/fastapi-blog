@@ -252,7 +252,7 @@ export default function BlogEditor({ mode, initial }: Props) {
       </div>
 
       {/* ---- Output ---- */}
-      <div className="sticky top-0 flex h-screen min-h-0 flex-col self-start bg-[#6b6f63]">
+      <div className="sticky top-0 flex h-screen min-h-0 flex-col self-start bg-desk">
         <div className="flex gap-1 border-b border-black/20 bg-black/10 p-2">
           {(["preview", "json"] as View[]).map((v) => (
             <button
