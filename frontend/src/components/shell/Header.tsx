@@ -79,7 +79,7 @@ export default function Header() {
                 href="/blog/new"
                 className="cursor-pointer rounded-md bg-accent px-4 py-2 font-body text-sm font-medium text-white hover:brightness-95"
               >
-               Select New Post Type
+               Select New Post
               </Link>
               <ThemeToggle />
               <div className="relative">
