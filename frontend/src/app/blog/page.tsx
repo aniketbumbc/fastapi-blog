@@ -2,21 +2,41 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import type { Post } from "@/lib/blog/types";
-import { listPosts, deletePost } from "@/lib/postStore";
-import { previewText, readingTime } from "@/lib/postSummary";
+import type { BlogSummary } from "@/lib/blog/types";
+import { fetchBlogSummaries } from "@/lib/blog/api";
 import { PostCard } from "@/components/postcard/PostCard";
+import Button from "@/components/ui/Button";
 import Loader from "@/components/ui/Loader";
 
+type State =
+  | { status: "loading" }
+  | { status: "error" }
+  | { status: "ready"; posts: BlogSummary[] };
+
 export default function BlogIndexPage() {
-  const [posts, setPosts] = useState<Post[] | null>(null);
+  const [state, setState] = useState<State>({ status: "loading" });
+  // Changing this fetches again.
+  const [attempt, setAttempt] = useState(0);
 
-  const refresh = () => setPosts(listPosts());
-  useEffect(refresh, []);
+  useEffect(() => {
+    let cancelled = false;
 
-  const remove = (slug: string) => {
-    deletePost(slug);
-    refresh();
+    fetchBlogSummaries(100) // the most the API returns at once
+      .then((posts) => {
+        if (!cancelled) setState({ status: "ready", posts });
+      })
+      .catch(() => {
+        if (!cancelled) setState({ status: "error" });
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [attempt]);
+
+  const retry = () => {
+    setState({ status: "loading" });
+    setAttempt((n) => n + 1);
   };
 
   return (
@@ -35,11 +55,18 @@ export default function BlogIndexPage() {
           </Link>
         </div>
 
-        {posts === null ? (
+        {state.status === "loading" ? (
           <div className="flex justify-center py-8">
             <Loader />
           </div>
-        ) : posts.length === 0 ? (
+        ) : state.status === "error" ? (
+          <div className="flex flex-col items-start gap-3">
+            <p className="font-body text-ink-soft">Could not load posts.</p>
+            <Button type="button" variant="secondary" onClick={retry}>
+              Try again
+            </Button>
+          </div>
+        ) : state.posts.length === 0 ? (
           <p className="font-body text-ink-soft">
             Nothing published yet.{" "}
             <Link href="/blog/new" className="underline">
@@ -49,22 +76,8 @@ export default function BlogIndexPage() {
           </p>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-            {posts.map((p) => (
-              <PostCard
-                key={p.slug}
-                post={{
-                  slug: p.slug,
-                  title: p.title,
-                  subtitle: p.subtitle,
-                  kicker: p.kicker,
-                  tags: p.tags,
-                  publishedAt: p.publishedAt,
-                  preview: previewText(p),
-                  readingTime: readingTime(p),
-                  author: p.author,
-                }}
-                onDelete={remove}
-              />
+            {state.posts.map((post) => (
+              <PostCard key={post.slug} post={post} />
             ))}
           </div>
         )}

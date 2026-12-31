@@ -58,6 +58,7 @@ def to_summary(blog) -> BlogSummary:
         readingTime=reading_time(blocks),
         author=blog.author_name,
         authorAvatarUrl=_avatar_url(blog),
+        noteType=blog.note_type,
     )
 
 
@@ -76,4 +77,6 @@ def to_response(blog) -> BlogResponse:
         sectionCount=blog.section_count,
         markdown=blog.markdown,
         blocks=blog.blocks or [],
+        noteType=blog.note_type,
+        drawing=blog.drawing,
     )

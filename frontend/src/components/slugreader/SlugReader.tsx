@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import type { Post } from "@/lib/blog/types";
 import { fetchBlogBySlug, deleteBlog } from "@/lib/blog/api";
 import { BookReader } from "@/components/filpbook/BookReader";
+import { DrawingViewer } from "@/components/drawing/DrawingViewer";
 import { useAuth } from "@/store/auth";
 import { useToast } from "@/store/toast";
 import { usePostHeaderActions } from "@/store/postHeaderActions";
@@ -83,7 +84,11 @@ export function SlugReader({ slug }: { slug: string }) {
 
   return (
     <>
-      <BookReader post={state.post} startNumber={1} />
+      {state.post.noteType === "excalidraw" ? (
+        <DrawingViewer post={state.post} />
+      ) : (
+        <BookReader post={state.post} startNumber={1} />
+      )}
 
       <Modal
         open={confirmDelete}

@@ -27,6 +27,16 @@ class Blog(Base):
     markdown: Mapped[str] = mapped_column(Text)
     blocks: Mapped[list] = mapped_column(JSONB)
 
+    # "markdown" or "excalidraw". Fixed once the note is created.
+    note_type: Mapped[str] = mapped_column(
+        String(20), default="markdown", server_default="markdown"
+    )
+    # Excalidraw scene; NULL for markdown notes. For drawings, `markdown` holds
+    # the short description shown on the card.
+    drawing: Mapped[dict | None] = mapped_column(
+        JSONB(none_as_null=True), nullable=True
+    )
+
     date_posted: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )

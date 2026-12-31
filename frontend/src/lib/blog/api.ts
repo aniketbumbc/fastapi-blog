@@ -1,4 +1,4 @@
-import type { BlogStats, BlogSummary, Post } from './types';
+import type { BlogStats, BlogSummary, NoteType, Post } from './types';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? 'http://127.0.0.1:8000/api';
 
@@ -9,7 +9,10 @@ export type BlogCreateInput = {
   kicker?: string;
   author: string;
   tags?: string[];
+  /** For excalidraw notes, the short description shown on the card. */
   markdown: string;
+  noteType?: NoteType;
+  drawing?: Post['drawing'];
 };
 
 export async function fetchBlogSummaries(limit = 20): Promise<BlogSummary[]> {

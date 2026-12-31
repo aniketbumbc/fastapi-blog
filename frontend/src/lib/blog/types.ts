@@ -1,3 +1,5 @@
+import type { ExcalidrawInitialDataState } from '@excalidraw/excalidraw/types';
+
 // The contract. Whatever the FastAPI backend returns later must match these types.
 // Frontend is built entirely against this shape using mock data first.
 
@@ -64,6 +66,9 @@ export type Block =
 
 // ---- Post ----------------------------------------------------------------
 
+/** Fixed once a note is created. */
+export type NoteType = 'markdown' | 'excalidraw';
+
 export interface Post {
   id: string;
   slug: string;
@@ -91,6 +96,11 @@ export interface Post {
    *  stored for convenience. NOTE: this is NOT the page count — page count
    *  only exists once a viewport is known and is always computed at render. */
   sectionCount: number;
+  /** Always present on posts from the backend; absent on local draft posts. */
+  noteType?: NoteType;
+  /** Excalidraw scene. Only on excalidraw notes, where `markdown` holds the
+   *  short description shown on the card. */
+  drawing?: ExcalidrawInitialDataState | null;
 }
 
 /** Lightweight shape for the homepage feed and /blog index — no blocks.
@@ -106,6 +116,7 @@ export interface BlogSummary {
   readingTime: string;
   author: string;
   authorAvatarUrl?: string;
+  noteType: NoteType;
 }
 
 /** Aggregate counts for the homepage hero. Mirrors the backend's BlogStats

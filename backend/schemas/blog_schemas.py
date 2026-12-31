@@ -53,6 +53,10 @@ Block = Annotated[
 ]
 
 
+# Fixed once a note is created.
+NoteType = Literal["markdown", "excalidraw"]
+
+
 class BlogResponse(BaseModel):
     """Full post for the reader route."""
 
@@ -69,10 +73,12 @@ class BlogResponse(BaseModel):
     sectionCount: int
     markdown: str
     blocks: list[Block]
+    noteType: NoteType = "markdown"
+    drawing: dict | None = None  # Excalidraw scene; None for markdown notes
 
 
 class BlogSummary(BaseModel):
-    """Lightweight shape for the homepage feed and /blog index — no blocks."""
+    """Lightweight shape for the homepage feed and /blog index — no blocks or drawing."""
 
     slug: str
     title: str
@@ -85,6 +91,7 @@ class BlogSummary(BaseModel):
     readingTime: str
     author: str
     authorAvatarUrl: str | None = None
+    noteType: NoteType = "markdown"
 
 
 class BlogStats(BaseModel):
@@ -95,7 +102,10 @@ class BlogStats(BaseModel):
 
 
 class BlogCreate(BaseModel):
-    """Create payload: raw markdown in, compiled to blocks server-side."""
+    """Create payload: raw markdown in, compiled to blocks server-side.
+
+    For excalidraw notes, `drawing` is required and `markdown` is the optional
+    short description shown on the card."""
 
     slug: str
     title: str
@@ -103,7 +113,9 @@ class BlogCreate(BaseModel):
     kicker: str | None = None
     author: str
     tags: list[str] | None = None
-    markdown: str
+    noteType: NoteType = "markdown"
+    markdown: str | None = None
+    drawing: dict | None = None
 
 
 class BlogUpdate(BaseModel):
@@ -116,5 +128,6 @@ class BlogUpdate(BaseModel):
     kicker: str | None = None
     author: str | None = None
     tags: list[str] | None = None
+    noteType: NoteType | None = None  # accepted only if it matches the saved type
     markdown: str | None = None
- 
+    drawing: dict | None = None

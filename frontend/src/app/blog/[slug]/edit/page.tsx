@@ -7,6 +7,7 @@ import type { Post } from "@/lib/blog/types";
 import { fetchBlogBySlug } from "@/lib/blog/api";
 import { useAuth } from "@/store/auth";
 import BlogEditor from "@/components/blog/BlogEditor";
+import DrawingEditor from "@/components/drawing/DrawingEditor";
 import Loader from "@/components/ui/Loader";
 
 type State =
@@ -71,5 +72,9 @@ export default function EditBlogPage() {
     );
   }
 
-  return <BlogEditor mode="edit" initial={state.post} />;
+  return state.post.noteType === "excalidraw" ? (
+    <DrawingEditor mode="edit" initial={state.post} />
+  ) : (
+    <BlogEditor mode="edit" initial={state.post} />
+  );
 }
