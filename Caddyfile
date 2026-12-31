@@ -5,3 +5,67 @@ aniketdev.blog {
 api.aniketdev.blog {
     reverse_proxy backend:8080
 }
+
+autoreviewpr.com {
+    reverse_proxy pr-review-client:3000
+}
+
+api.autoreviewpr.com {
+    reverse_proxy pr-review-api:3000
+}
+aipennywisetrackr.com {
+    encode gzip zstd
+    reverse_proxy pennywise-web:80
+}
+
+www.aipennywisetrackr.com {
+    redir https://aipennywisetrackr.com{uri} permanent
+}
+
+api.aipennywisetrackr.com {
+    reverse_proxy pennywise-api:4100 {
+        flush_interval -1
+    }
+}
+enterprisesupportmcp.com {
+    encode gzip zstd
+    reverse_proxy esmcp-web:3000 {
+        flush_interval -1
+    }
+}
+
+www.enterprisesupportmcp.com {
+    redir https://enterprisesupportmcp.com{uri} permanent
+}
+manovabrain.com {
+    encode zstd gzip
+    reverse_proxy manova-web:3000
+}
+
+www.manovabrain.com {
+    redir https://manovabrain.com{uri} permanent
+}
+
+api.manovabrain.com {
+    encode zstd gzip
+    reverse_proxy manova-api:8000
+}
+
+api.enterprisesupportmcp.com {
+    reverse_proxy esmcp-api:4000 {
+        flush_interval -1
+    }
+}
+scholarnotespro.tech {
+    encode gzip zstd
+    request_body {
+        max_size 50MB
+    }
+    reverse_proxy scholarnotes-web:3000 {
+        flush_interval -1
+    }
+}
+
+www.scholarnotespro.tech {
+    redir https://scholarnotespro.tech{uri} permanent
+}
