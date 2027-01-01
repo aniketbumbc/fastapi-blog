@@ -55,9 +55,7 @@ export function PostCard({ post }: { post: BlogSummary }) {
               <span />
             )}
             <span className="font-body text-[13px] text-ink-soft">
-              {new Date(post.publishedAt).toLocaleDateString()}
-              {/* Reading time only counts written text, so it means nothing for a drawing. */}
-              {!isDrawing && ` · ${post.readingTime}`}
+              {new Date(post.publishedAt).toLocaleDateString()} · {post.readingTime}
             </span>
           </div>
         </div>
